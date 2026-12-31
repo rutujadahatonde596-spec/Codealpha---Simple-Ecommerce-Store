@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Order placed | ShopEase{% endblock %}
+{% block content %}
+<div class="success-card"><div class="success-icon">✓</div><p class="eyebrow">THANK YOU</p><h1>Your order is placed!</h1><p>Order <strong>#{{ order.id }}</strong> has been saved successfully.</p><p class="muted">We’ll use {{ order.email }} for order updates.</p><div class="success-total">Order total: ₹{{ order.total }}</div><a class="button" href="{% url 'home' %}">Continue shopping</a></div>
+{% endblock %}

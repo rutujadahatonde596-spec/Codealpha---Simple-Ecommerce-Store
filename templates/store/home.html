@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}ShopEase | Products{% endblock %}
+{% block content %}
+<section class="hero">
+    <div><p class="eyebrow">WELCOME TO SHOPEASE</p><h1>Find something<br>you’ll love.</h1><p>Simple shopping, great products and a smooth checkout.</p></div>
+    <div class="hero-badge">Discover<br><strong>Everyday<br>Essentials</strong></div>
+</section>
+<div class="section-heading"><div><p class="eyebrow">OUR COLLECTION</p><h2>Featured products</h2></div><span>{{ products|length }} products</span></div>
+{% if products %}
+<div class="product-grid">
+    {% for product in products %}
+    <article class="product-card">
+        <a class="product-image" href="{% url 'product_detail' product.pk %}">
+            {% if product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% else %}<div class="image-placeholder">ShopEase</div>{% endif %}
+        </a>
+        <div class="product-info">
+            <h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+            <p class="muted">{{ product.description|truncatewords:12 }}</p>
+            <div class="card-bottom"><strong>₹{{ product.price }}</strong><a class="small-link" href="{% url 'product_detail' product.pk %}">View details →</a></div>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><h3>No products yet</h3><p>Add products from the Django admin panel to display them here.</p><a class="button" href="/admin/">Open Admin</a></div>
+{% endif %}
+{% endblock %}

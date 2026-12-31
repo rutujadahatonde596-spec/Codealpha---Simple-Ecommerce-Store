@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Checkout | ShopEase{% endblock %}
+{% block content %}
+<p class="eyebrow">ALMOST THERE</p><h1 class="page-title">Checkout</h1>
+<div class="checkout-layout">
+<form class="form-card" method="post">{% csrf_token %}
+    <h2>Delivery information</h2>
+    <label>Full name<input type="text" name="full_name" value="{{ user.get_full_name }}" required></label>
+    <label>Email address<input type="email" name="email" value="{{ user.email }}" required></label>
+    <label>Delivery address<textarea name="address" rows="4" required></textarea></label>
+    <button class="button full-button" type="submit">Place order</button>
+</form>
+<aside class="summary"><h2>Your order</h2>{% for row in rows %}<div class="summary-line"><span>{{ row.product.name }} × {{ row.quantity }}</span><strong>₹{{ row.line_total }}</strong></div>{% endfor %}<hr><div class="summary-line total-line"><span>Total</span><strong>₹{{ total }}</strong></div><p class="muted tiny">Demo checkout: no online payment is collected.</p></aside>
+</div>
+{% endblock %}

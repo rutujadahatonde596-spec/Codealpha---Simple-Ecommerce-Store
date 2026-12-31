@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Your Cart | ShopEase{% endblock %}
+{% block content %}
+<p class="eyebrow">YOUR SHOPPING</p><h1 class="page-title">Shopping cart</h1>
+{% if rows %}
+<div class="cart-layout">
+    <div class="cart-items">
+    {% for row in rows %}
+        <div class="cart-row">
+            <div class="cart-thumb">{% if row.product.image_url %}<img src="{{ row.product.image_url }}" alt="{{ row.product.name }}">{% else %}S{% endif %}</div>
+            <div class="cart-product"><h3>{{ row.product.name }}</h3><p class="muted">₹{{ row.product.price }} each</p></div>
+            <form class="quantity-form" method="post" action="{% url 'update_cart' row.product.pk %}">{% csrf_token %}<label>Qty <input type="number" name="quantity" min="0" max="{{ row.product.stock }}" value="{{ row.quantity }}"></label><button class="text-button" type="submit">Update</button></form>
+            <strong>₹{{ row.line_total }}</strong>
+            <form method="post" action="{% url 'remove_from_cart' row.product.pk %}">{% csrf_token %}<button class="remove-button" type="submit" aria-label="Remove {{ row.product.name }}">×</button></form>
+        </div>
+    {% endfor %}
+    </div>
+    <aside class="summary"><h2>Order summary</h2><div class="summary-line"><span>Subtotal</span><strong>₹{{ total }}</strong></div><div class="summary-line"><span>Delivery</span><span>Free</span></div><hr><div class="summary-line total-line"><span>Total</span><strong>₹{{ total }}</strong></div><a class="button full-button" href="{% url 'checkout' %}">Proceed to checkout</a></aside>
+</div>
+{% else %}
+<div class="empty-state"><h2>Your cart is empty</h2><p>Browse products and add your favourites.</p><a class="button" href="{% url 'home' %}">Continue shopping</a></div>
+{% endif %}
+{% endblock %}

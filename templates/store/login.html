@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Login | ShopEase{% endblock %}
+{% block content %}
+<div class="auth-wrap"><form class="form-card" method="post">{% csrf_token %}<p class="eyebrow">WELCOME BACK</p><h1>Login</h1>
+{{ form.as_p }}
+<button class="button full-button" type="submit">Login</button>
+<p class="form-foot">New here? <a href="{% url 'register' %}">Create an account</a></p></form></div>
+{% endblock %}
